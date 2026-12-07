@@ -681,6 +681,9 @@ html.has-ckbar body { padding-bottom: 84px; }
 .prod-top { display: flex; align-items: center; gap: 12px; }
 .prod-logo { width: 48px; height: 48px; border-radius: 12px; flex: none; }
 .prod-tool { border-style: dashed; }
+.prod.prod-app.prod-games { grid-column: auto; }
+.prod-grid { container-type: inline-size; }
+@container (max-width: 935px) { .prod.prod-app:has(+ .prod-games) { grid-column: auto; } }
 @media (max-width: 720px) { .prod-app { grid-column: auto; } }
 @media (max-width: 860px) { .nav .nav-prod { display: none; } }
 
@@ -765,12 +768,12 @@ html.has-ckbar body { padding-bottom: 84px; }
 <footer class="foot">
   <p class="mono small">© 2026 Projektai777. Με επιφύλαξη παντός δικαιώματος.</p>
   <p class="mono small">Αριθμός ΦΠΑ LT100020891511</p>
-  <p class="mono small">Παιχνίδια: <a href="https://777games.projektai777.eu/" rel="noopener" target="_blank">777games</a></p>
+  <p class="mono small foot-prod">Προϊόντα: <a href="https://777games.projektai777.eu/" rel="noopener" target="_blank">777games</a> · <a href="https://tinystudy.projektai777.eu/el/" rel="noopener" target="_blank">Tinystudy</a></p>
   <div class="langs" role="group" aria-label="Γλώσσα"><a href="/work/tinystudy/" hreflang="lt" lang="lt" title="Lietuvių">LT</a><a href="/lv/work/tinystudy/" hreflang="lv" lang="lv" title="Latviešu">LV</a><a href="/et/work/tinystudy/" hreflang="et" lang="et" title="Eesti">ET</a><a href="/en/work/tinystudy/" hreflang="en" lang="en" title="English">EN</a><a href="/ru/work/tinystudy/" hreflang="ru" lang="ru" title="Русский">RU</a><a href="/nb/work/tinystudy/" hreflang="nb" lang="nb" title="Norsk">NB</a><a href="/sv/work/tinystudy/" hreflang="sv" lang="sv" title="Svenska">SV</a><a href="/fi/work/tinystudy/" hreflang="fi" lang="fi" title="Suomi">FI</a><a href="/uk/work/tinystudy/" hreflang="uk" lang="uk" title="Українська">UK</a><a href="/fr/work/tinystudy/" hreflang="fr" lang="fr" title="Français">FR</a><a href="/de/work/tinystudy/" hreflang="de" lang="de" title="Deutsch">DE</a><a href="/nl/work/tinystudy/" hreflang="nl" lang="nl" title="Nederlands">NL</a><a href="/hr/work/tinystudy/" hreflang="hr" lang="hr" title="Hrvatski">HR</a><a href="/cs/work/tinystudy/" hreflang="cs" lang="cs" title="Čeština">CS</a><a href="/sl/work/tinystudy/" hreflang="sl" lang="sl" title="Slovenščina">SL</a><a href="/da/work/tinystudy/" hreflang="da" lang="da" title="Dansk">DA</a><a href="/bg/work/tinystudy/" hreflang="bg" lang="bg" title="Български">BG</a><a href="/hu/work/tinystudy/" hreflang="hu" lang="hu" title="Magyar">HU</a><a href="/es/work/tinystudy/" hreflang="es" lang="es" title="Español">ES</a><a href="/pt/work/tinystudy/" hreflang="pt" lang="pt" title="Português">PT</a><a href="/el/work/tinystudy/" hreflang="el" lang="el" aria-current="page" title="Ελληνικά">EL</a><a href="/mt/work/tinystudy/" hreflang="mt" lang="mt" title="Malti">MT</a></div>
 </footer>
 
 
 <script>window.PF={"lang":"el","work":{"next":"Επόμενο έργο","prev":"Προηγούμενο έργο"},"hit":"https://projektai777-portfolio.projektai777.workers.dev","g":"job","ck":{"p":"/patikra/","run":"Ελέγχουμε την ιστοσελίδα σας. Μπορείτε να συνεχίσετε την περιήγησή σας.","done":"Ο έλεγχος της ιστοσελίδας σας είναι έτοιμος.","see":"Δείτε τα αποτελέσματα","fail":"Ο έλεγχος της ιστοσελίδας απέτυχε.","again":"Δοκιμάστε ξανά","close":"Κλείσιμο"}};</script>
-<script src="/app.js?v=754bf23b" defer></script>
+<script src="/app.js?v=fbc1386b" defer></script>
 </body>
 </html>

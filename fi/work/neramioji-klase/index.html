@@ -681,6 +681,9 @@ html.has-ckbar body { padding-bottom: 84px; }
 .prod-top { display: flex; align-items: center; gap: 12px; }
 .prod-logo { width: 48px; height: 48px; border-radius: 12px; flex: none; }
 .prod-tool { border-style: dashed; }
+.prod.prod-app.prod-games { grid-column: auto; }
+.prod-grid { container-type: inline-size; }
+@container (max-width: 935px) { .prod.prod-app:has(+ .prod-games) { grid-column: auto; } }
 @media (max-width: 720px) { .prod-app { grid-column: auto; } }
 @media (max-width: 860px) { .nav .nav-prod { display: none; } }
 
@@ -776,12 +779,12 @@ html.has-ckbar body { padding-bottom: 84px; }
 <footer class="foot">
   <p class="mono small">© 2026 Projektai777. Kaikki oikeudet pidätetään.</p>
   <p class="mono small">ALV-numero LT100020891511</p>
-  <p class="mono small">Pelit: <a href="https://777games.projektai777.eu/" rel="noopener" target="_blank">777games</a></p>
+  <p class="mono small foot-prod">Tuotteet: <a href="https://777games.projektai777.eu/" rel="noopener" target="_blank">777games</a> · <a href="https://tinystudy.projektai777.eu/" rel="noopener" target="_blank">Tinystudy</a></p>
   <div class="langs" role="group" aria-label="Kieli"><a href="/work/neramioji-klase/" hreflang="lt" lang="lt" title="Lietuvių">LT</a><a href="/lv/work/neramioji-klase/" hreflang="lv" lang="lv" title="Latviešu">LV</a><a href="/et/work/neramioji-klase/" hreflang="et" lang="et" title="Eesti">ET</a><a href="/en/work/neramioji-klase/" hreflang="en" lang="en" title="English">EN</a><a href="/ru/work/neramioji-klase/" hreflang="ru" lang="ru" title="Русский">RU</a><a href="/nb/work/neramioji-klase/" hreflang="nb" lang="nb" title="Norsk">NB</a><a href="/sv/work/neramioji-klase/" hreflang="sv" lang="sv" title="Svenska">SV</a><a href="/fi/work/neramioji-klase/" hreflang="fi" lang="fi" aria-current="page" title="Suomi">FI</a><a href="/uk/work/neramioji-klase/" hreflang="uk" lang="uk" title="Українська">UK</a><a href="/fr/work/neramioji-klase/" hreflang="fr" lang="fr" title="Français">FR</a><a href="/de/work/neramioji-klase/" hreflang="de" lang="de" title="Deutsch">DE</a><a href="/nl/work/neramioji-klase/" hreflang="nl" lang="nl" title="Nederlands">NL</a><a href="/hr/work/neramioji-klase/" hreflang="hr" lang="hr" title="Hrvatski">HR</a><a href="/cs/work/neramioji-klase/" hreflang="cs" lang="cs" title="Čeština">CS</a><a href="/sl/work/neramioji-klase/" hreflang="sl" lang="sl" title="Slovenščina">SL</a><a href="/da/work/neramioji-klase/" hreflang="da" lang="da" title="Dansk">DA</a><a href="/bg/work/neramioji-klase/" hreflang="bg" lang="bg" title="Български">BG</a><a href="/hu/work/neramioji-klase/" hreflang="hu" lang="hu" title="Magyar">HU</a><a href="/es/work/neramioji-klase/" hreflang="es" lang="es" title="Español">ES</a><a href="/pt/work/neramioji-klase/" hreflang="pt" lang="pt" title="Português">PT</a><a href="/el/work/neramioji-klase/" hreflang="el" lang="el" title="Ελληνικά">EL</a><a href="/mt/work/neramioji-klase/" hreflang="mt" lang="mt" title="Malti">MT</a></div>
 </footer>
 
 
 <script>window.PF={"lang":"fi","work":{"next":"Seuraava projekti","prev":"Edellinen projekti"},"hit":"https://projektai777-portfolio.projektai777.workers.dev","g":"job","ck":{"p":"/patikra/","run":"Tarkistamme verkkosivustoasi. Voit jatkaa selaamista.","done":"Verkkosivuston tarkistus on valmis.","see":"Katso tulokset","fail":"Verkkosivuston tarkistus epäonnistui.","again":"Yritä uudelleen","close":"Sulje"}};</script>
-<script src="/app.js?v=754bf23b" defer></script>
+<script src="/app.js?v=fbc1386b" defer></script>
 </body>
 </html>

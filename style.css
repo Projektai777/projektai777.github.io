@@ -604,6 +604,9 @@ html.has-ckbar body { padding-bottom: 84px; }
 .prod-top { display: flex; align-items: center; gap: 12px; }
 .prod-logo { width: 48px; height: 48px; border-radius: 12px; flex: none; }
 .prod-tool { border-style: dashed; }
+.prod.prod-app.prod-games { grid-column: auto; }
+.prod-grid { container-type: inline-size; }
+@container (max-width: 935px) { .prod.prod-app:has(+ .prod-games) { grid-column: auto; } }
 @media (max-width: 720px) { .prod-app { grid-column: auto; } }
 @media (max-width: 860px) { .nav .nav-prod { display: none; } }
 

@@ -681,6 +681,9 @@ html.has-ckbar body { padding-bottom: 84px; }
 .prod-top { display: flex; align-items: center; gap: 12px; }
 .prod-logo { width: 48px; height: 48px; border-radius: 12px; flex: none; }
 .prod-tool { border-style: dashed; }
+.prod.prod-app.prod-games { grid-column: auto; }
+.prod-grid { container-type: inline-size; }
+@container (max-width: 935px) { .prod.prod-app:has(+ .prod-games) { grid-column: auto; } }
 @media (max-width: 720px) { .prod-app { grid-column: auto; } }
 @media (max-width: 860px) { .nav .nav-prod { display: none; } }
 
@@ -709,9 +712,9 @@ html.has-ckbar body { padding-bottom: 84px; }
 .job-shot { display: block; width: 100%; height: auto; margin: 0 0 clamp(24px, 3.5vw, 36px); border: 1px solid var(--line-2); border-radius: 10px; background: #0c1116; }
 .job-buy { margin: 0 0 clamp(36px, 5vw, 56px); }
 .job-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: clamp(12px, 2vw, 20px); }
-.prod-pic { display: block; border: 1px solid var(--line-2); border-radius: 8px; overflow: hidden; background: #0c1116; }
-.prod-pic img { display: block; width: 100%; height: auto; }
-.prod-pic:hover, .prod-pic:focus-visible { border-color: var(--acc, var(--line-2)); }
+.prod-shot { display: block; border: 1px solid var(--line-2); border-radius: 8px; overflow: hidden; background: #0c1116; }
+.prod-shot img { display: block; width: 100%; height: auto; }
+.prod-shot:hover, .prod-shot:focus-visible { border-color: var(--acc, var(--line-2)); }
   </style>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://projektai777.eu/lv/run-log-claude-code/#page","url":"https://projektai777.eu/lv/run-log-claude-code/","name":"Claude Code skriptu žurnāls: Run Log | Projektai777","description":"Claude Code skriptu žurnāls: viens vienkāršs fails jūsu projektā, kas uzreiz parāda, kas darbojās, vai izdevās un kas neizdevās.","inLanguage":"lv","isPartOf":{"@id":"https://projektai777.eu/#website"},"about":{"@id":"https://projektai777.eu/#business"},"mainEntity":{"@id":"https://projektai777.eu/lv/run-log-claude-code/#product"},"breadcrumb":{"@id":"https://projektai777.eu/lv/run-log-claude-code/#crumbs"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://projektai777.eu/products/run-log.jpg","width":1200,"height":900}},{"@type":"CreativeWork","@id":"https://projektai777.eu/lv/run-log-claude-code/#product","name":"Claude Code skriptu žurnāls: Run Log","description":"Izstrādātājiem, kuru skripti darbojas paši: neliels katras palaišanas žurnāls (kas darbojās, vai izdevās un cik lietu apstrādāja), kas glabājas vienā vienkāršā failā jūsu projektā, lai jūs un Claude uzreiz redzat, kas neizdevās.","url":"https://projektai777.eu/lv/run-log-claude-code/","image":["https://projektai777.eu/products/run-log.jpg","https://projektai777.eu/products/run-log-1.webp","https://projektai777.eu/products/run-log-2.webp","https://projektai777.eu/products/run-log-3.webp","https://projektai777.eu/products/run-log-4.webp"],"inLanguage":"lv","creator":{"@id":"https://projektai777.eu/#business"},"genre":"Izstrādātāju rīks","keywords":"Claude Code, run log, script monitoring","offers":[{"@type":"Offer","url":"https://projektai777.gumroad.com/l/ovjigd","availability":"https://schema.org/InStock","seller":{"@id":"https://projektai777.eu/#business"}}]},{"@type":"BreadcrumbList","@id":"https://projektai777.eu/lv/run-log-claude-code/#crumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Projektai777","item":"https://projektai777.eu/lv/"},{"@type":"ListItem","position":2,"name":"Run Log","item":"https://projektai777.eu/lv/run-log-claude-code/"}]},{"@type":"FAQPage","@id":"https://projektai777.eu/lv/run-log-claude-code/#faq","url":"https://projektai777.eu/lv/run-log-claude-code/","inLanguage":"lv","isPartOf":{"@id":"https://projektai777.eu/lv/run-log-claude-code/#page"},"mainEntity":[{"@type":"Question","name":"Ko satur viena rinda?","acceptedAnswer":{"@type":"Answer","text":"Kas darbojās, vai izdevās un cik lietu apstrādāja."}},{"@type":"Question","name":"Vai tas glabā manus datus?","acceptedAnswer":{"@type":"Answer","text":"Nē. Tas glabā tikai skaitļus un nekad neglabā saturu, ko jūsu skripti apstrādāja."}},{"@type":"Question","name":"Kā mani skripti tajā raksta?","acceptedAnswer":{"@type":"Answer","text":"Viena rinda katrai palaišanai, no komandrindas vai no koda."}},{"@type":"Question","name":"Vai varu redzēt tikai to, kas neizdevās?","acceptedAnswer":{"@type":"Answer","text":"Jā. Uzskaitiet nesenās palaišanas vai tikai neizdevušās."}},{"@type":"Question","name":"Kas man vajadzīgs, lai to palaistu?","acceptedAnswer":{"@type":"Answer","text":"Node 18 vai jaunāks. Nekādas pakotnes nav jāinstalē."}}]}]}</script>
 </head>
@@ -754,10 +757,10 @@ html.has-ckbar body { padding-bottom: 84px; }
     <section class="job-part job-shots">
       <h2>Ekrānuzņēmumi</h2>
       <div class="job-gallery">
-        <a class="prod-pic" href="/products/run-log-1.webp"><img src="/products/run-log-1.webp" width="1280" height="720" alt="Saruna: jūs lūdzat Claude iestatīt Run Log; tiek pierakstītas piecas testa palaišanas, viena no tām neizdevās" loading="lazy" decoding="async"></a>
-        <a class="prod-pic" href="/products/run-log-2.webp"><img src="/products/run-log-2.webp" width="1280" height="720" alt="Saruna: jūs jautājat, kuras palaišanas nesen neizdevās; Claude uzskaita abas neizdevušās ar to skaitļiem" loading="lazy" decoding="async"></a>
-        <a class="prod-pic" href="/products/run-log-3.webp"><img src="/products/run-log-3.webp" width="1280" height="720" alt="Saruna: Claude parāda, kur glabājas palaišanas: viens vienkāršs fails, viena rinda katrai palaišanai ar tās skaitļiem" loading="lazy" decoding="async"></a>
-        <a class="prod-pic" href="/products/run-log-4.webp"><img src="/products/run-log-4.webp" width="1280" height="720" alt="Saruna: žurnālam dotie vārdi un piezīmes tiek atmesti; saglabājas tikai skaitļi" loading="lazy" decoding="async"></a>
+        <a class="prod-shot" href="/products/run-log-1.webp"><img src="/products/run-log-1.webp" width="1280" height="720" alt="Saruna: jūs lūdzat Claude iestatīt Run Log; tiek pierakstītas piecas testa palaišanas, viena no tām neizdevās" loading="lazy" decoding="async"></a>
+        <a class="prod-shot" href="/products/run-log-2.webp"><img src="/products/run-log-2.webp" width="1280" height="720" alt="Saruna: jūs jautājat, kuras palaišanas nesen neizdevās; Claude uzskaita abas neizdevušās ar to skaitļiem" loading="lazy" decoding="async"></a>
+        <a class="prod-shot" href="/products/run-log-3.webp"><img src="/products/run-log-3.webp" width="1280" height="720" alt="Saruna: Claude parāda, kur glabājas palaišanas: viens vienkāršs fails, viena rinda katrai palaišanai ar tās skaitļiem" loading="lazy" decoding="async"></a>
+        <a class="prod-shot" href="/products/run-log-4.webp"><img src="/products/run-log-4.webp" width="1280" height="720" alt="Saruna: žurnālam dotie vārdi un piezīmes tiek atmesti; saglabājas tikai skaitļi" loading="lazy" decoding="async"></a>
       </div>
     </section>
     <section class="job-part">
@@ -787,12 +790,12 @@ html.has-ckbar body { padding-bottom: 84px; }
 <footer class="foot">
   <p class="mono small">© 2026 Projektai777. Visas tiesības paturētas.</p>
   <p class="mono small">PVN maksātāja numurs LT100020891511</p>
-  <p class="mono small">Spēles: <a href="https://777games.projektai777.eu/" rel="noopener" target="_blank">777games</a></p>
+  <p class="mono small foot-prod">Produkti: <a href="https://777games.projektai777.eu/" rel="noopener" target="_blank">777games</a> · <a href="https://tinystudy.projektai777.eu/lv/" rel="noopener" target="_blank">Tinystudy</a></p>
   <div class="langs" role="group" aria-label="Valoda"><a href="/run-log-claude-code/" hreflang="lt" lang="lt" title="Lietuvių">LT</a><a href="/lv/run-log-claude-code/" hreflang="lv" lang="lv" aria-current="page" title="Latviešu">LV</a><a href="/et/run-log-claude-code/" hreflang="et" lang="et" title="Eesti">ET</a><a href="/en/run-log-claude-code/" hreflang="en" lang="en" title="English">EN</a><a href="/ru/run-log-claude-code/" hreflang="ru" lang="ru" title="Русский">RU</a><a href="/nb/run-log-claude-code/" hreflang="nb" lang="nb" title="Norsk">NB</a><a href="/sv/run-log-claude-code/" hreflang="sv" lang="sv" title="Svenska">SV</a><a href="/fi/run-log-claude-code/" hreflang="fi" lang="fi" title="Suomi">FI</a><a href="/uk/run-log-claude-code/" hreflang="uk" lang="uk" title="Українська">UK</a><a href="/fr/run-log-claude-code/" hreflang="fr" lang="fr" title="Français">FR</a><a href="/de/run-log-claude-code/" hreflang="de" lang="de" title="Deutsch">DE</a><a href="/nl/run-log-claude-code/" hreflang="nl" lang="nl" title="Nederlands">NL</a><a href="/hr/run-log-claude-code/" hreflang="hr" lang="hr" title="Hrvatski">HR</a><a href="/cs/run-log-claude-code/" hreflang="cs" lang="cs" title="Čeština">CS</a><a href="/sl/run-log-claude-code/" hreflang="sl" lang="sl" title="Slovenščina">SL</a><a href="/da/run-log-claude-code/" hreflang="da" lang="da" title="Dansk">DA</a><a href="/bg/run-log-claude-code/" hreflang="bg" lang="bg" title="Български">BG</a><a href="/hu/run-log-claude-code/" hreflang="hu" lang="hu" title="Magyar">HU</a><a href="/es/run-log-claude-code/" hreflang="es" lang="es" title="Español">ES</a><a href="/pt/run-log-claude-code/" hreflang="pt" lang="pt" title="Português">PT</a><a href="/el/run-log-claude-code/" hreflang="el" lang="el" title="Ελληνικά">EL</a><a href="/mt/run-log-claude-code/" hreflang="mt" lang="mt" title="Malti">MT</a></div>
 </footer>
 
 
 <script>window.PF={"lang":"lv","hit":"https://projektai777-portfolio.projektai777.workers.dev","g":"other","ck":{"p":"/patikra/","run":"Pārbaudām jūsu vietni. Varat turpināt pārlūkot.","done":"Vietnes pārbaude ir pabeigta.","see":"Skatīt rezultātus","fail":"Vietnes pārbaude neizdevās.","again":"Mēģināt vēlreiz","close":"Aizvērt"}};</script>
-<script src="/app.js?v=754bf23b" defer></script>
+<script src="/app.js?v=fbc1386b" defer></script>
 </body>
 </html>
