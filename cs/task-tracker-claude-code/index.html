@@ -681,6 +681,9 @@ html.has-ckbar body { padding-bottom: 84px; }
 .prod-top { display: flex; align-items: center; gap: 12px; }
 .prod-logo { width: 48px; height: 48px; border-radius: 12px; flex: none; }
 .prod-tool { border-style: dashed; }
+.prod.prod-app.prod-games { grid-column: auto; }
+.prod-grid { container-type: inline-size; }
+@container (max-width: 935px) { .prod.prod-app:has(+ .prod-games) { grid-column: auto; } }
 @media (max-width: 720px) { .prod-app { grid-column: auto; } }
 @media (max-width: 860px) { .nav .nav-prod { display: none; } }
 
@@ -709,9 +712,9 @@ html.has-ckbar body { padding-bottom: 84px; }
 .job-shot { display: block; width: 100%; height: auto; margin: 0 0 clamp(24px, 3.5vw, 36px); border: 1px solid var(--line-2); border-radius: 10px; background: #0c1116; }
 .job-buy { margin: 0 0 clamp(36px, 5vw, 56px); }
 .job-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: clamp(12px, 2vw, 20px); }
-.prod-pic { display: block; border: 1px solid var(--line-2); border-radius: 8px; overflow: hidden; background: #0c1116; }
-.prod-pic img { display: block; width: 100%; height: auto; }
-.prod-pic:hover, .prod-pic:focus-visible { border-color: var(--acc, var(--line-2)); }
+.prod-shot { display: block; border: 1px solid var(--line-2); border-radius: 8px; overflow: hidden; background: #0c1116; }
+.prod-shot img { display: block; width: 100%; height: auto; }
+.prod-shot:hover, .prod-shot:focus-visible { border-color: var(--acc, var(--line-2)); }
   </style>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://projektai777.eu/cs/task-tracker-claude-code/#page","url":"https://projektai777.eu/cs/task-tracker-claude-code/","name":"Seznam úloh pro Claude Code: Task and Question Tracker | Projektai777","description":"Seznam úloh pro Claude Code pro paralelní relace: úlohy, otázky, čekající úlohy a zámky souborů jako prosté soubory, takže dvě relace nikdy nevezmou stejnou úlohu.","inLanguage":"cs","isPartOf":{"@id":"https://projektai777.eu/#website"},"about":{"@id":"https://projektai777.eu/#business"},"mainEntity":{"@id":"https://projektai777.eu/cs/task-tracker-claude-code/#product"},"breadcrumb":{"@id":"https://projektai777.eu/cs/task-tracker-claude-code/#crumbs"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://projektai777.eu/products/task-tracker.jpg","width":1200,"height":900}},{"@type":"CreativeWork","@id":"https://projektai777.eu/cs/task-tracker-claude-code/#product","name":"Seznam úloh pro Claude Code: Task and Question Tracker","description":"Pro vývojáře, kteří spouštějí více relací Claude Code najednou: seznam úloh, seznam otázek, čekající úlohy a zámky souborů, uložené jako prosté soubory ve vašem projektu, takže dvě relace nikdy nevezmou stejnou úlohu ani neupraví stejný soubor.","url":"https://projektai777.eu/cs/task-tracker-claude-code/","image":["https://projektai777.eu/products/task-tracker.jpg","https://projektai777.eu/products/task-tracker-1.webp","https://projektai777.eu/products/task-tracker-2.webp","https://projektai777.eu/products/task-tracker-3.webp","https://projektai777.eu/products/task-tracker-4.webp"],"inLanguage":"cs","creator":{"@id":"https://projektai777.eu/#business"},"genre":"Nástroj pro vývojáře","keywords":"Claude Code, task list, parallel AI agents, file locks","offers":[{"@type":"Offer","url":"https://projektai777.gumroad.com/l/zszlnr","availability":"https://schema.org/InStock","seller":{"@id":"https://projektai777.eu/#business"}}]},{"@type":"BreadcrumbList","@id":"https://projektai777.eu/cs/task-tracker-claude-code/#crumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Projektai777","item":"https://projektai777.eu/cs/"},{"@type":"ListItem","position":2,"name":"Task and Question Tracker","item":"https://projektai777.eu/cs/task-tracker-claude-code/"}]},{"@type":"FAQPage","@id":"https://projektai777.eu/cs/task-tracker-claude-code/#faq","url":"https://projektai777.eu/cs/task-tracker-claude-code/","inLanguage":"cs","isPartOf":{"@id":"https://projektai777.eu/cs/task-tracker-claude-code/#page"},"mainEntity":[{"@type":"Question","name":"Mohou dvě relace vzít stejnou úlohu?","acceptedAnswer":{"@type":"Answer","text":"Ne. Každou úlohu převezme jen jedna relace."}},{"@type":"Question","name":"Co se stane, když Claude při vaší nepřítomnosti potřebuje rozhodnutí?","acceptedAnswer":{"@type":"Answer","text":"Claude zapíše otázku s možností, kterou zvolil, a pokračuje; můžete ji později změnit."}},{"@type":"Question","name":"Může úloha na něco čekat?","acceptedAnswer":{"@type":"Answer","text":"Ano. Úloha může čekat na termín nebo soubor a sama se vrátí, až bude připravena."}},{"@type":"Question","name":"Kde se všechno uchovává?","acceptedAnswer":{"@type":"Answer","text":"Jako prosté soubory ve vašem vlastním projektu, takže si každou úlohu i otázku můžete přečíst sami."}},{"@type":"Question","name":"Co potřebuji ke spuštění?","acceptedAnswer":{"@type":"Answer","text":"Node 18 nebo novější. Nic se nemusí instalovat."}}]}]}</script>
 </head>
@@ -754,10 +757,10 @@ html.has-ckbar body { padding-bottom: 84px; }
     <section class="job-part job-shots">
       <h2>Snímky obrazovky</h2>
       <div class="job-gallery">
-        <a class="prod-pic" href="/products/task-tracker-1.webp"><img src="/products/task-tracker-1.webp" width="1280" height="720" alt="Chat: požádáte Claude o nastavení trackeru a zapsání čtyř úloh; vypíše každý jako otevřený, rozpracovaný nebo hotový" loading="lazy" decoding="async"></a>
-        <a class="prod-pic" href="/products/task-tracker-2.webp"><img src="/products/task-tracker-2.webp" width="1280" height="720" alt="Chat: dvě okna Claude; druhé nedostane úlohu, kterou už vzalo první, a vezme jinou" loading="lazy" decoding="async"></a>
-        <a class="prod-pic" href="/products/task-tracker-3.webp"><img src="/products/task-tracker-3.webp" width="1280" height="720" alt="Chat: Claude zapíše dvě otázky s nejlepšími odhady a pokračuje v práci; vaše odpověď přidá navazující úlohu" loading="lazy" decoding="async"></a>
-        <a class="prod-pic" href="/products/task-tracker-4.webp"><img src="/products/task-tracker-4.webp" width="1280" height="720" alt="Chat: čtyři úlohy jsou odloženy, dokud nenastane termín, soubor, jiná úloha nebo váš krok" loading="lazy" decoding="async"></a>
+        <a class="prod-shot" href="/products/task-tracker-1.webp"><img src="/products/task-tracker-1.webp" width="1280" height="720" alt="Chat: požádáte Claude o nastavení trackeru a zapsání čtyř úloh; vypíše každý jako otevřený, rozpracovaný nebo hotový" loading="lazy" decoding="async"></a>
+        <a class="prod-shot" href="/products/task-tracker-2.webp"><img src="/products/task-tracker-2.webp" width="1280" height="720" alt="Chat: dvě okna Claude; druhé nedostane úlohu, kterou už vzalo první, a vezme jinou" loading="lazy" decoding="async"></a>
+        <a class="prod-shot" href="/products/task-tracker-3.webp"><img src="/products/task-tracker-3.webp" width="1280" height="720" alt="Chat: Claude zapíše dvě otázky s nejlepšími odhady a pokračuje v práci; vaše odpověď přidá navazující úlohu" loading="lazy" decoding="async"></a>
+        <a class="prod-shot" href="/products/task-tracker-4.webp"><img src="/products/task-tracker-4.webp" width="1280" height="720" alt="Chat: čtyři úlohy jsou odloženy, dokud nenastane termín, soubor, jiná úloha nebo váš krok" loading="lazy" decoding="async"></a>
       </div>
     </section>
     <section class="job-part">
@@ -788,12 +791,12 @@ html.has-ckbar body { padding-bottom: 84px; }
 <footer class="foot">
   <p class="mono small">© 2026 Projektai777. Všechna práva vyhrazena.</p>
   <p class="mono small">DIČ LT100020891511</p>
-  <p class="mono small">Hry: <a href="https://777games.projektai777.eu/" rel="noopener" target="_blank">777games</a></p>
+  <p class="mono small foot-prod">Produkty: <a href="https://777games.projektai777.eu/" rel="noopener" target="_blank">777games</a> · <a href="https://tinystudy.projektai777.eu/cs/" rel="noopener" target="_blank">Tinystudy</a></p>
   <div class="langs" role="group" aria-label="Jazyk"><a href="/task-tracker-claude-code/" hreflang="lt" lang="lt" title="Lietuvių">LT</a><a href="/lv/task-tracker-claude-code/" hreflang="lv" lang="lv" title="Latviešu">LV</a><a href="/et/task-tracker-claude-code/" hreflang="et" lang="et" title="Eesti">ET</a><a href="/en/task-tracker-claude-code/" hreflang="en" lang="en" title="English">EN</a><a href="/ru/task-tracker-claude-code/" hreflang="ru" lang="ru" title="Русский">RU</a><a href="/nb/task-tracker-claude-code/" hreflang="nb" lang="nb" title="Norsk">NB</a><a href="/sv/task-tracker-claude-code/" hreflang="sv" lang="sv" title="Svenska">SV</a><a href="/fi/task-tracker-claude-code/" hreflang="fi" lang="fi" title="Suomi">FI</a><a href="/uk/task-tracker-claude-code/" hreflang="uk" lang="uk" title="Українська">UK</a><a href="/fr/task-tracker-claude-code/" hreflang="fr" lang="fr" title="Français">FR</a><a href="/de/task-tracker-claude-code/" hreflang="de" lang="de" title="Deutsch">DE</a><a href="/nl/task-tracker-claude-code/" hreflang="nl" lang="nl" title="Nederlands">NL</a><a href="/hr/task-tracker-claude-code/" hreflang="hr" lang="hr" title="Hrvatski">HR</a><a href="/cs/task-tracker-claude-code/" hreflang="cs" lang="cs" aria-current="page" title="Čeština">CS</a><a href="/sl/task-tracker-claude-code/" hreflang="sl" lang="sl" title="Slovenščina">SL</a><a href="/da/task-tracker-claude-code/" hreflang="da" lang="da" title="Dansk">DA</a><a href="/bg/task-tracker-claude-code/" hreflang="bg" lang="bg" title="Български">BG</a><a href="/hu/task-tracker-claude-code/" hreflang="hu" lang="hu" title="Magyar">HU</a><a href="/es/task-tracker-claude-code/" hreflang="es" lang="es" title="Español">ES</a><a href="/pt/task-tracker-claude-code/" hreflang="pt" lang="pt" title="Português">PT</a><a href="/el/task-tracker-claude-code/" hreflang="el" lang="el" title="Ελληνικά">EL</a><a href="/mt/task-tracker-claude-code/" hreflang="mt" lang="mt" title="Malti">MT</a></div>
 </footer>
 
 
 <script>window.PF={"lang":"cs","hit":"https://projektai777-portfolio.projektai777.workers.dev","g":"other","ck":{"p":"/patikra/","run":"Kontrolujeme váš web. Můžete dál procházet.","done":"Kontrola vašeho webu je hotová.","see":"Zobrazit výsledky","fail":"Kontrola webu se nezdařila.","again":"Zkusit znovu","close":"Zavřít"}};</script>
-<script src="/app.js?v=754bf23b" defer></script>
+<script src="/app.js?v=fbc1386b" defer></script>
 </body>
 </html>
