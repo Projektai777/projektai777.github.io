@@ -4,7 +4,7 @@
 
 Projektai777 — Ignas Daukša, Lithuania.
 
-Besides client work, Projektai777 makes and sells ready-made products, each listed under "Products" below with its own page: Tinystudy (a study planner web app); Claude Code Workflow Kit: AI Workspace Kit Core; Personalized printable mystery party games; Cafe website template for Framer: Tuesday Special; Plumber website template for Framer: Local Van; Physiotherapy clinic website template for Framer: Back In Play; Personalized pet storybook; AI Answer Readiness Check.
+Besides client work, Projektai777 makes and sells ready-made products, each listed under "Products" below with its own page: Tinystudy (a study planner web app); Claude Code Workflow Kit: AI Workspace Kit Core; Personalized printable mystery party games; Cafe website template for Framer: Tuesday Special (not on sale right now); Plumber website template for Framer: Local Van (not on sale right now); Physiotherapy clinic website template for Framer: Back In Play (not on sale right now); Personalized pet storybook; AI Answer Readiness Check.
 
 ## Services
 
@@ -52,7 +52,7 @@ Besides client work, Projektai777 makes and sells ready-made products, each list
 
 ## Products
 
-- Tinystudy (our own study planner web app for Moodle tests: pick your next test and the grade you want, and it turns your own course material into a short list of tasks and study pages; for students aged 18 or over, with a free plan, in 22 languages): https://tinystudy.projektai777.eu/
+- Tinystudy (our own study planner web app for Moodle tests: pick your next test and the grade you want, and it turns your own course material into a short list of tasks and study pages; for students aged 18 or over, with a free plan, in 7 languages): https://tinystudy.projektai777.eu/
 - Claude Code Workflow Kit: AI Workspace Kit Core (a ready-made Claude Code workspace for developers, solo builders and small teams: one dashboard for all projects, built-in usage saving, many tasks at once on one or more computers, key guards and backup points; ready in about 5 minutes on Windows, macOS and Linux; one purchase for the whole team, sold on Gumroad): https://projektai777.eu/en/ai-workspace-kit-claude-code/
 - Personalized printable mystery party games (three games written for your own guests' names, 4 to 16 players, in English, sold in our Etsy shop): https://projektai777.eu/en/printable-mystery-party-game/
 - Cafe website template for Framer: Tuesday Special (five pages, a weekly specials board you edit yourself, set-up in about an hour, sold on Gumroad) (not on sale right now): https://projektai777.eu/en/cafe-website-template-framer/
